@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f9fafb;
+  --background: #ffffff;
   --foreground: #1f2937;
   --card: #ffffff;
   --card-foreground: #1f2937;
@@ -11,7 +11,7 @@
   --primary-foreground: #ffffff;
   --secondary: #f1f5f9;
   --secondary-foreground: #1f2937;
-  --muted: #f9fafb;
+  --muted: #f3f4f6;
   --muted-foreground: #6b7280;
   --accent: #f1f5f9;
   --accent-foreground: #1f2937;
@@ -20,7 +20,7 @@
   --border: #e5e7eb;
   --input: #e5e7eb;
   --ring: #2563eb;
-  --radius: 0.5rem;
+  --radius: 0.75rem;
   
   /* LeadFlow Brand Colors */
   --success: #16a34a;
@@ -28,6 +28,27 @@
   --error: #dc2626;
   --info: #0ea5e9;
   --neutral: #64748b;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-out;
 }
 
 @theme inline {

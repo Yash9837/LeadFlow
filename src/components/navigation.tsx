@@ -46,21 +46,23 @@ export default function Navigation() {
   return (
     <>
       {/* Main Navigation */}
-      <nav className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+      <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
             <div className="flex items-center">
-              <Link href="/buyers" className="flex items-center space-x-3">
-                <div className="h-8 w-8 bg-primary rounded-lg flex items-center justify-center">
-                  <Building2 className="h-5 w-5 text-white" />
+              <Link href="/buyers" className="flex items-center space-x-3 group">
+                <div className="h-10 w-10 bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all">
+                  <Building2 className="h-6 w-6 text-white" />
                 </div>
                 <div>
-                  <span className="text-xl font-bold text-foreground">LeadFlow</span>
+                  <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
+                    LeadFlow
+                  </span>
                   {isAdmin && (
                     <div className="flex items-center space-x-1 mt-0.5">
-                      <Shield className="h-3 w-3 text-primary" />
-                      <span className="text-xs font-medium text-primary">Admin</span>
+                      <Shield className="h-3 w-3 text-blue-600" />
+                      <span className="text-xs font-semibold text-blue-600">Admin</span>
                     </div>
                   )}
                 </div>
@@ -68,7 +70,7 @@ export default function Navigation() {
             </div>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-8">
+            <div className="hidden md:flex items-center space-x-2">
               {navItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = pathname === item.href;
@@ -80,8 +82,8 @@ export default function Navigation() {
                       className={cn(
                         "h-10 px-4 rounded-lg transition-all duration-200",
                         isActive 
-                          ? "bg-primary text-white shadow-sm" 
-                          : "text-muted-foreground hover:text-foreground hover:bg-gray-50"
+                          ? "bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-md hover:shadow-lg" 
+                          : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
                       )}
                     >
                       <Icon className="h-4 w-4 mr-2" />
@@ -94,18 +96,20 @@ export default function Navigation() {
 
             {/* User Menu */}
             <div className="hidden md:flex items-center space-x-4">
-              <div className="flex items-center space-x-2 text-sm text-muted-foreground">
-                <User className="h-4 w-4" />
-                <span className="truncate max-w-32">{userEmail}</span>
+              <div className="flex items-center space-x-3 px-4 py-2 bg-gray-50 rounded-lg border border-gray-200">
+                <div className="h-8 w-8 bg-gradient-to-br from-blue-600 to-blue-700 rounded-full flex items-center justify-center">
+                  <User className="h-4 w-4 text-white" />
+                </div>
+                <span className="text-sm font-medium text-gray-700 truncate max-w-32">{userEmail}</span>
               </div>
               <Button
-                variant="ghost"
-                size="sm"
                 onClick={handleLogout}
-                className="text-muted-foreground hover:text-foreground hover:bg-gray-50"
+                variant="outline"
+                size="sm"
+                className="border-gray-300 hover:bg-gray-100 hover:border-gray-400 transition-all"
               >
                 <LogOut className="h-4 w-4 mr-2" />
-                Logout
+                Sign Out
               </Button>
             </div>
 

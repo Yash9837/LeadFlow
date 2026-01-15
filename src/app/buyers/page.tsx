@@ -132,16 +132,23 @@ export default async function BuyersPage({ searchParams }: BuyersPageProps) {
   const data = await getBuyers(searchParams);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/30">
       <Navigation />
       
       {/* Hero Section */}
-      <div className="bg-gradient-to-r from-primary to-blue-700 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-grid-white/[0.05] bg-[size:20px_20px]"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative z-10">
           <div className="max-w-4xl">
-            <h1 className="text-4xl font-bold mb-4">Your Buyer Portfolio</h1>
+            <div className="flex items-center space-x-2 mb-4">
+              <div className="h-2 w-2 bg-green-400 rounded-full animate-pulse"></div>
+              <span className="text-blue-100 text-sm font-medium">Live Dashboard</span>
+            </div>
+            <h1 className="text-5xl font-bold mb-4 bg-gradient-to-r from-white to-blue-100 bg-clip-text text-transparent">
+              Your Buyer Portfolio
+            </h1>
             <p className="text-xl text-blue-100 leading-relaxed">
-              Track and manage your real estate leads with professional tools designed for success
+              Track and manage your real estate leads with powerful, professional tools
             </p>
           </div>
         </div>

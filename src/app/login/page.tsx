@@ -6,7 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Loader2, Mail, Building2, Users, Target, TrendingUp, Shield, ArrowRight, CheckCircle } from 'lucide-react';
+import { Loader2, Mail, Building2, Users, Target, TrendingUp, Shield, ArrowLeft, CheckCircle, Sparkles, ArrowRight } from 'lucide-react';
+import Link from 'next/link';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -32,7 +33,7 @@ export default function LoginPage() {
         setMessage(error.message);
         setSuccess(false);
       } else {
-        setMessage('Check your email for the login link!');
+        setMessage('Check your email for the magic link!');
         setSuccess(true);
       }
     } catch {
@@ -44,58 +45,78 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100 flex">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 flex relative overflow-hidden">
+      {/* Background decoration */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+        <div className="absolute top-1/2 left-1/2 w-96 h-96 bg-pink-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
+      </div>
+
       {/* Left Side - Branding & Features */}
-      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-primary to-blue-700 text-white p-12 flex-col justify-center">
+      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white p-12 flex-col justify-center relative z-10 shadow-2xl">
         <div className="max-w-md">
+          <Link href="/landing" className="inline-flex items-center text-blue-200 hover:text-white mb-8 transition-colors">
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Back to Home
+          </Link>
+          
           <div className="flex items-center mb-8">
-            <Building2 className="h-10 w-10 mr-3" />
-            <h1 className="text-3xl font-bold">LeadFlow</h1>
+            <div className="h-14 w-14 bg-white/10 backdrop-blur-lg rounded-2xl flex items-center justify-center mr-4 shadow-xl">
+              <Building2 className="h-8 w-8" />
+            </div>
+            <div>
+              <h1 className="text-3xl font-bold">LeadFlow</h1>
+              <div className="flex items-center space-x-1 text-blue-200 text-sm">
+                <Sparkles className="h-3 w-3" />
+                <span>Professional CRM</span>
+              </div>
+            </div>
           </div>
           
           <h2 className="text-4xl font-bold mb-6 leading-tight">
-            Streamline Your
+            Welcome Back to
             <br />
-            <span className="text-blue-200">Buyer Lead Management</span>
+            <span className="text-blue-200">Your Success Platform</span>
           </h2>
           
-          <p className="text-xl text-blue-100 mb-8 leading-relaxed">
-            Transform your real estate business with our comprehensive lead tracking and management platform.
+          <p className="text-xl text-blue-100 mb-10 leading-relaxed">
+            Access your lead dashboard and continue growing your real estate business.
           </p>
 
           <div className="space-y-6">
-            <div className="flex items-start space-x-4">
-              <div className="bg-blue-600 p-2 rounded-lg">
+            <div className="flex items-start space-x-4 bg-white/10 backdrop-blur-lg p-4 rounded-xl hover:bg-white/20 transition-all">
+              <div className="bg-blue-500 p-2 rounded-lg shadow-lg">
                 <Users className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="font-semibold mb-1">Centralized Lead Database</h3>
-                <p className="text-blue-100 text-sm">Organize and track all your buyer leads in one place</p>
+                <h3 className="font-semibold mb-1">Centralized Database</h3>
+                <p className="text-blue-100 text-sm">All your leads in one secure place</p>
               </div>
             </div>
             
-            <div className="flex items-start space-x-4">
-              <div className="bg-blue-600 p-2 rounded-lg">
+            <div className="flex items-start space-x-4 bg-white/10 backdrop-blur-lg p-4 rounded-xl hover:bg-white/20 transition-all">
+              <div className="bg-blue-500 p-2 rounded-lg shadow-lg">
                 <Target className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="font-semibold mb-1">Smart Status Tracking</h3>
-                <p className="text-blue-100 text-sm">Monitor lead progress from initial contact to closing</p>
+                <h3 className="font-semibold mb-1">Smart Tracking</h3>
+                <p className="text-blue-100 text-sm">Monitor progress in real-time</p>
               </div>
             </div>
             
-            <div className="flex items-start space-x-4">
-              <div className="bg-blue-600 p-2 rounded-lg">
+            <div className="flex items-start space-x-4 bg-white/10 backdrop-blur-lg p-4 rounded-xl hover:bg-white/20 transition-all">
+              <div className="bg-blue-500 p-2 rounded-lg shadow-lg">
                 <TrendingUp className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="font-semibold mb-1">Performance Analytics</h3>
-                <p className="text-blue-100 text-sm">Gain insights with detailed reporting and analytics</p>
+                <h3 className="font-semibold mb-1">Analytics & Insights</h3>
+                <p className="text-blue-100 text-sm">Data-driven decision making</p>
               </div>
             </div>
             
-            <div className="flex items-start space-x-4">
-              <div className="bg-blue-600 p-2 rounded-lg">
+            <div className="flex items-start space-x-4 bg-white/10 backdrop-blur-lg p-4 rounded-xl hover:bg-white/20 transition-all">
+              <div className="bg-blue-500 p-2 rounded-lg shadow-lg">
                 <Shield className="h-5 w-5" />
               </div>
               <div>
@@ -195,24 +216,49 @@ export default function LoginPage() {
           </Card>
 
           {/* Trust Indicators */}
-          <div className="mt-8 text-center">
-            <div className="flex items-center justify-center space-x-6 text-xs text-muted-foreground">
-              <div className="flex items-center space-x-1">
-                <Shield className="h-3 w-3" />
-                <span>Secure Login</span>
+          <div className="mt-8 text-center space-y-4">
+            <div className="flex items-center justify-center space-x-8 text-sm text-muted-foreground">
+              <div className="flex items-center space-x-2">
+                <Shield className="h-4 w-4" />
+                <span>Secure</span>
               </div>
-              <div className="flex items-center space-x-1">
-                <Mail className="h-3 w-3" />
-                <span>Email Verified</span>
-              </div>
-              <div className="flex items-center space-x-1">
-                <Building2 className="h-3 w-3" />
-                <span>Enterprise Ready</span>
+              <div className="flex items-center space-x-2">
+                <CheckCircle className="h-4 w-4" />
+                <span>Trusted</span>
               </div>
             </div>
+            <p className="text-xs text-muted-foreground">
+              Don&apos;t have an account?{' '}
+              <Link href="/landing" className="text-primary hover:underline font-medium">
+                Learn more about LeadFlow
+              </Link>
+            </p>
           </div>
         </div>
       </div>
+
+      <style jsx>{`
+        @keyframes blob {
+          0%, 100% {
+            transform: translate(0, 0) scale(1);
+          }
+          33% {
+            transform: translate(30px, -50px) scale(1.1);
+          }
+          66% {
+            transform: translate(-20px, 20px) scale(0.9);
+          }
+        }
+        .animate-blob {
+          animation: blob 7s infinite;
+        }
+        .animation-delay-2000 {
+          animation-delay: 2s;
+        }
+        .animation-delay-4000 {
+          animation-delay: 4s;
+        }
+      `}</style>
     </div>
   );
 }
